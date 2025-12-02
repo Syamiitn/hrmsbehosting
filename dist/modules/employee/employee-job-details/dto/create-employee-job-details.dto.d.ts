@@ -1,0 +1,34 @@
+import { UserRole } from '../entities/employee-job-details.entity';
+export declare class CreateEmployeeJobDetailsDto {
+    employeeId: string;
+    jobTitle?: string;
+    jobLevel?: string;
+    jobGrade?: string;
+    band?: string;
+    costCenter?: string;
+    jobType?: string;
+    legalEntityId?: string;
+    legalEntity?: string;
+    workMode?: 'onsite' | 'hybrid' | 'remote';
+    workEmail?: string;
+    workPhone?: string;
+    workTimings?: Record<string, any>;
+    reasonForJobChange?: string;
+    otherJobDetails?: Record<string, any>;
+    shiftId?: string;
+    shift?: string;
+    departmentId?: string;
+    department?: string;
+    managerId?: string;
+    manager?: string;
+    hrId?: string;
+    hr?: string;
+    workLocation?: string;
+    effectiveFrom?: string;
+    effectiveTo?: string;
+    probationEndDate?: string;
+    confirmationDate?: string;
+    isActive?: boolean;
+    roleId?: string;
+    role: UserRole;
+}

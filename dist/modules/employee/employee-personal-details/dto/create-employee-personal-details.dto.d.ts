@@ -1,0 +1,31 @@
+import { BloodGroup, MaritalStatus, GenderPD } from '../entities/employee-personal-details.entity';
+export declare class CreateEmployeePersonalDetailsDto {
+    employeeId: string;
+    profilePicUrl?: string;
+    personalEmail?: string;
+    firstName?: string;
+    lastName?: string;
+    middleName?: string;
+    displayName?: string;
+    phoneNumber?: string;
+    dateOfBirth?: string;
+    gender?: GenderPD;
+    alternativePhone?: string;
+    maritalStatus?: MaritalStatus;
+    spouseName?: string;
+    fatherName?: string;
+    motherName?: string;
+    bloodGroup?: BloodGroup;
+    nationality?: string;
+    religion?: string;
+    languagesKnown?: string[];
+    hobbies?: string;
+    currentAddress?: Record<string, any>;
+    permanentAddress?: Record<string, any>;
+    emergencyContactName?: string;
+    emergencyContactNumber?: string;
+    disability?: boolean;
+    disabilityDetails?: string;
+    isActive?: boolean;
+    additionalInfo?: Record<string, any>;
+}

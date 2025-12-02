@@ -1,0 +1,51 @@
+import { Repository } from 'typeorm';
+import { AttendanceDay } from '../attendance-day/entities/attendance-day.entity';
+import { AttendanceCorrection } from '../attendance-correction/entities/attendance-correction.entity';
+import { EmployeeAttendanceDashboardQueryDto } from './dto/employee-dashboard-query.dto';
+import { ManagerAttendanceDashboardQueryDto } from './dto/manager-dashboard-query.dto';
+import { HrAttendanceDashboardQueryDto } from './dto/hr-dashboard-query.dto';
+import { NotifyAttendanceIssueDto } from './dto/notify-attendance-issue.dto';
+import { EmailTriggerDto } from './dto/late-arrivals-email-trigger.dto';
+import { EmployeeJobDetails } from 'src/modules/employee/employee-job-details/entities/employee-job-details.entity';
+import { AttendanceNotificationService } from '../helpers/attendance-notification.service';
+import { EmployeeDashboardResponse, HrDashboardResponse, ManagerDashboardResponse } from './interfaces/dashboard.types';
+import { MailService } from '../helpers/attendance-email-service';
+import { Employee } from 'src/modules/employee/employee/entities/employee.entity';
+export declare class AttendanceDashboardService {
+    private readonly attendanceRepo;
+    private readonly emailService;
+    private readonly correctionRepo;
+    private readonly jobRepo;
+    private readonly notificationService;
+    private readonly empRepo;
+    constructor(attendanceRepo: Repository<AttendanceDay>, emailService: MailService, correctionRepo: Repository<AttendanceCorrection>, jobRepo: Repository<EmployeeJobDetails>, notificationService: AttendanceNotificationService, empRepo: Repository<Employee>);
+    private buildAggregateMonthlyManagerAnalytics;
+    private sumOverallMonthlySummary;
+    getEmployeeDashboard(query: EmployeeAttendanceDashboardQueryDto): Promise<EmployeeDashboardResponse>;
+    getManagerDashboard(query: ManagerAttendanceDashboardQueryDto): Promise<ManagerDashboardResponse>;
+    getHrAnalytics(query: HrAttendanceDashboardQueryDto): Promise<HrDashboardResponse>;
+    triggerAttendanceNotification(dto: NotifyAttendanceIssueDto): Promise<{
+        success: boolean;
+    }>;
+    triggerLateComersEmail(dto: EmailTriggerDto): Promise<{
+        ok: boolean;
+        message: any;
+    }>;
+    private fetchAttendanceRecords;
+    private fetchCorrectionsForEmployee;
+    private fetchShiftSnapshot;
+    private resolveMonthRange;
+    private resolveDateRange;
+    private formatDate;
+    private now;
+    private selectLatestJobPerEmployee;
+    private buildTeamSnapshot;
+    private mergeSummaries;
+    private emptySummary;
+    private toMetricSnapshot;
+    private aggregateByDepartment;
+    private resolveEmployeeName;
+    private countCorrectionsByStatus;
+    private getEmployeeName;
+    private toCorrectionSummary;
+}
