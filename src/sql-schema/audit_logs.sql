@@ -1,0 +1,22 @@
+CREATE TABLE `audit_logs` (
+  `id` varchar(36) NOT NULL,
+  `actorId` char NULL,
+  `actorType` varchar(60) NULL,
+  `action` varchar(80) NOT NULL,
+  `entityName` varchar(120) NOT NULL,
+  `entityId` varchar(64) NOT NULL,
+  `changes` json NULL,
+  `metadata` json NULL,
+  `ipAddress` varchar(45) NULL,
+  `userAgent` varchar(255) NULL,
+  `message` text NULL,
+  `isSuccess` tinyint NOT NULL DEFAULT 1,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_audit_createdAt` (`createdAt`),
+  INDEX `IDX_audit_action` (`action`),
+  INDEX `IDX_audit_actor` (`actorId`),
+  INDEX `IDX_audit_entity` (`entityName`, `entityId`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

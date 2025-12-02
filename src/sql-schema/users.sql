@@ -1,0 +1,23 @@
+CREATE TABLE `users` (
+  `id` varchar(36) NOT NULL,
+  `email` varchar(160) NOT NULL,
+  `phone` varchar(20) NULL,
+  `role` enum('admin', 'manager', 'employee', 'user', 'hr') NOT NULL DEFAULT 'user',
+  `passwordHash` varchar(255) NOT NULL,
+  `isEmailVerified` tinyint NOT NULL DEFAULT 0,
+  `isPhoneVerified` tinyint NOT NULL DEFAULT 0,
+  `twoFactorEnabled` tinyint NOT NULL DEFAULT 0,
+  `twoFactorMethod` enum('email', 'sms', 'all') NULL,
+  `lastLoginAt` timestamp NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `tokenVersion` int NOT NULL DEFAULT '0',
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  `employeeId` varchar(36) NULL,
+  INDEX `IDX_user_isActive` (`isActive`),
+  INDEX `IDX_user_role` (`role`),
+  INDEX `IDX_user_email` (`email`),
+  UNIQUE INDEX `IDX_97672ac88f789774dd47f7c8be` (`email`),
+  UNIQUE INDEX `UQ_user_email` (`email`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

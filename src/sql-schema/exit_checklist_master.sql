@@ -1,0 +1,23 @@
+CREATE TABLE `exit_checklist_master` (
+  `id` varchar(36) NOT NULL,
+  `name` varchar(160) NOT NULL,
+  `code` varchar(40) NULL,
+  `category` varchar(80) NULL,
+  `description` text NULL,
+  `isMandatory` tinyint NOT NULL DEFAULT 0,
+  `requiresAssetClearance` tinyint NOT NULL DEFAULT 0,
+  `requiresFinanceClearance` tinyint NOT NULL DEFAULT 0,
+  `requiresItClearance` tinyint NOT NULL DEFAULT 0,
+  `requiresHrInterview` tinyint NOT NULL DEFAULT 0,
+  `defaultAssigneeId` char NULL,
+  `estimatedDays` int NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_exit_checklist_master_isActive` (`isActive`),
+  INDEX `IDX_exit_checklist_master_category` (`category`),
+  UNIQUE INDEX `IDX_5ef44b55090a60ebe75240d2bf` (`code`),
+  UNIQUE INDEX `UQ_exit_checklist_master_code` (`code`),
+  UNIQUE INDEX `UQ_exit_checklist_master_name` (`name`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

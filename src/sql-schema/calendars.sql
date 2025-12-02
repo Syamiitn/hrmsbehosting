@@ -1,0 +1,23 @@
+CREATE TABLE `calendars` (
+  `id` varchar(36) NOT NULL,
+  `name` varchar(160) NOT NULL,
+  `code` varchar(40) NULL,
+  `description` text NULL,
+  `timezone` varchar(64) NOT NULL,
+  `country` varchar(3) NULL,
+  `region` varchar(120) NULL,
+  `effectiveFrom` date NOT NULL,
+  `effectiveTo` date NULL,
+  `isDefault` tinyint NOT NULL DEFAULT 0,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_calendar_effectiveFrom` (`effectiveFrom`),
+  INDEX `IDX_calendar_country` (`country`),
+  INDEX `IDX_calendar_timezone` (`timezone`),
+  INDEX `IDX_calendar_isActive` (`isActive`),
+  UNIQUE INDEX `IDX_e407cfa47f8ac5a0970fd4579b` (`code`),
+  UNIQUE INDEX `UQ_calendar_code` (`code`),
+  UNIQUE INDEX `UQ_calendar_name` (`name`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

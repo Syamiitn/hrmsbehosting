@@ -1,0 +1,20 @@
+CREATE TABLE `designations` (
+  `id` varchar(36) NOT NULL,
+  `name` varchar(120) NOT NULL,
+  `code` varchar(40) NULL,
+  `description` text NULL,
+  `companies` json NULL,
+  `level` int NOT NULL DEFAULT '1',
+  `departmentId` varchar(50) NULL,
+  `isManagerial` tinyint NOT NULL DEFAULT 0,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_designation_isActive` (`isActive`),
+  INDEX `IDX_designation_level` (`level`),
+  INDEX `IDX_designation_department` (`departmentId`),
+  UNIQUE INDEX `IDX_092119e4b89786770c1ec3b7c0` (`code`),
+  UNIQUE INDEX `UQ_designation_code` (`code`),
+  UNIQUE INDEX `UQ_designation_name` (`name`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

@@ -1,0 +1,30 @@
+CREATE TABLE `attendance_days` (
+  `id` varchar(36) NOT NULL,
+  `employeeId` char NOT NULL,
+  `date` date NOT NULL,
+  `status` enum(
+    'present',
+    'absent',
+    'half_day',
+    'leave',
+    'holiday',
+    'wfh'
+  ) NOT NULL DEFAULT 'present',
+  `checkInTime` time NULL,
+  `checkOutTime` time NULL,
+  `workedMinutes` int NOT NULL DEFAULT '0',
+  `overtimeMinutes` int NOT NULL DEFAULT '0',
+  `lateMinutes` int NOT NULL DEFAULT '0',
+  `earlyLeaveMinutes` int NOT NULL DEFAULT '0',
+  `isApproved` tinyint NOT NULL DEFAULT 0,
+  `approvedBy` int NULL,
+  `remarks` text NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_attendance_status` (`status`),
+  INDEX `IDX_attendance_date` (`date`),
+  INDEX `IDX_attendance_employee` (`employeeId`),
+  UNIQUE INDEX `UQ_attendance_employee_date` (`employeeId`, `date`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

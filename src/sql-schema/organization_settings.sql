@@ -1,0 +1,21 @@
+CREATE TABLE `organization_settings` (
+  `id` varchar(36) NOT NULL,
+  `organizationId` varchar(36) NOT NULL,
+  `workingDaysCsv` varchar(30) NOT NULL DEFAULT 'MON,TUE,WED,THU,FRI',
+  `weekStartDay` varchar(10) NOT NULL DEFAULT 'MONDAY',
+  `fiscalYearStartDate` date NULL,
+  `fiscalYearEndDate` date NULL,
+  `defaultLeavePolicyId` char(36) NULL,
+  `defaultShiftId` char(36) NULL,
+  `isTwoFactorRequired` tinyint NOT NULL DEFAULT 0,
+  `isAuditTrailEnabled` tinyint NOT NULL DEFAULT 1,
+  `isGdprCompliant` tinyint NOT NULL DEFAULT 0,
+  `dataRetentionDays` int NULL,
+  `reportingCycle` enum('monthly', 'quarterly', 'yearly') NOT NULL DEFAULT 'monthly',
+  `lastSyncTimestamp` timestamp NULL,
+  `updatedByUserId` varchar(255) NULL,
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_settings_updatedByUser` (`updatedByUserId`),
+  INDEX `IDX_settings_orgId` (`organizationId`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

@@ -1,0 +1,20 @@
+CREATE TABLE `posts` (
+  `id` varchar(36) NOT NULL,
+  `title` varchar(160) NOT NULL,
+  `content` text NOT NULL,
+  `type` enum('alert', 'notification', 'announcement', 'update') NOT NULL,
+  `authorUserId` char NOT NULL,
+  `mediaUrls` json NULL,
+  `mediaKeys` json NULL,
+  `departmentIds` json NULL,
+  `viewsCount` int NOT NULL DEFAULT '0',
+  `likesCount` int NOT NULL DEFAULT '0',
+  `commentsCount` int NOT NULL DEFAULT '0',
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_post_createdAt` (`createdAt`),
+  INDEX `IDX_post_author` (`authorUserId`),
+  INDEX `IDX_post_type` (`type`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

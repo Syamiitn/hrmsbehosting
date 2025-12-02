@@ -1,0 +1,31 @@
+CREATE TABLE `employee_statutory_ids` (
+  `id` varchar(36) NOT NULL,
+  `employeeId` char NOT NULL,
+  `type` enum(
+    'pan',
+    'aadhaar',
+    'ssn',
+    'nin',
+    'tax',
+    'passport',
+    'driver_license',
+    'other'
+  ) NOT NULL DEFAULT 'other',
+  `idNumber` varchar(80) NOT NULL,
+  `issuedBy` varchar(120) NULL,
+  `issueDate` date NULL,
+  `expiryDate` date NULL,
+  `country` varchar(3) NULL,
+  `isVerified` tinyint NOT NULL DEFAULT 0,
+  `notes` text NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_emp_stat_id_country` (`country`),
+  INDEX `IDX_emp_stat_id_type` (`type`),
+  INDEX `IDX_emp_stat_id_employee` (`employeeId`),
+  UNIQUE INDEX `IDX_d34f7c5bd8064951fd036032d8` (`idNumber`),
+  UNIQUE INDEX `UQ_employee_statutory_idNumber` (`idNumber`),
+  UNIQUE INDEX `UQ_employee_idtype_per_employee` (`employeeId`, `type`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

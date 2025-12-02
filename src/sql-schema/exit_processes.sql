@@ -1,0 +1,32 @@
+CREATE TABLE `exit_processes` (
+  `id` varchar(36) NOT NULL,
+  `employeeId` char NOT NULL,
+  `status` enum(
+    'initiated',
+    'in_progress',
+    'cleared',
+    'completed',
+    'canceled'
+  ) NOT NULL DEFAULT 'initiated',
+  `startDate` date NOT NULL,
+  `plannedExitDate` date NULL,
+  `actualExitDate` date NULL,
+  `exitInterviewDate` date NULL,
+  `reason` text NULL,
+  `assetsCleared` tinyint NOT NULL DEFAULT 0,
+  `financeCleared` tinyint NOT NULL DEFAULT 0,
+  `itCleared` tinyint NOT NULL DEFAULT 0,
+  `hrCleared` tinyint NOT NULL DEFAULT 0,
+  `managerCleared` tinyint NOT NULL DEFAULT 0,
+  `clearanceNotes` text NULL,
+  `completedAt` timestamp NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_exit_process_actual` (`actualExitDate`),
+  INDEX `IDX_exit_process_planned` (`plannedExitDate`),
+  INDEX `IDX_exit_process_start` (`startDate`),
+  INDEX `IDX_exit_process_status` (`status`),
+  INDEX `IDX_exit_process_employee` (`employeeId`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

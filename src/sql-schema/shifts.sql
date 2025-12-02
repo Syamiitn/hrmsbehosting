@@ -1,0 +1,23 @@
+CREATE TABLE `shifts` (
+  `id` varchar(36) NOT NULL,
+  `name` varchar(120) NOT NULL,
+  `code` varchar(40) NULL,
+  `description` text NULL,
+  `startTime` time NOT NULL,
+  `endTime` time NOT NULL,
+  `crossMidnight` tinyint NOT NULL DEFAULT 0,
+  `breakMinutes` int UNSIGNED NOT NULL DEFAULT '0',
+  `totalMinutes` int UNSIGNED NOT NULL DEFAULT '0',
+  `graceLateMinutes` int UNSIGNED NOT NULL DEFAULT '0',
+  `graceEarlyMinutes` int UNSIGNED NOT NULL DEFAULT '0',
+  `timezone` varchar(64) NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_shift_timezone` (`timezone`),
+  INDEX `IDX_shift_isActive` (`isActive`),
+  UNIQUE INDEX `IDX_afa68167f7aeb87bc93ab8d906` (`code`),
+  UNIQUE INDEX `UQ_shift_code` (`code`),
+  UNIQUE INDEX `UQ_shift_name` (`name`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;

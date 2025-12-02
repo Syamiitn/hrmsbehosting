@@ -1,0 +1,20 @@
+CREATE TABLE `attendance_time_entries` (
+  `id` varchar(36) NOT NULL,
+  `employeeId` char NOT NULL,
+  `date` date NOT NULL,
+  `startTime` time NOT NULL,
+  `endTime` time NOT NULL,
+  `durationMinutes` int NOT NULL DEFAULT '0',
+  `type` enum('work', 'break', 'overtime') NOT NULL DEFAULT 'work',
+  `source` enum('manual', 'system') NOT NULL DEFAULT 'manual',
+  `isApproved` tinyint NOT NULL DEFAULT 0,
+  `approvedBy` char NULL,
+  `notes` text NULL,
+  `isActive` tinyint NOT NULL DEFAULT 1,
+  `createdAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updatedAt` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  INDEX `IDX_time_entry_type` (`type`),
+  INDEX `IDX_time_entry_date` (`date`),
+  INDEX `IDX_time_entry_employee` (`employeeId`),
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB;
